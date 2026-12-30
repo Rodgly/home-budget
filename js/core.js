@@ -33,12 +33,21 @@ const rate=c=>c===base()?1:(+D.settings.main?.rates?.[c]||1);
 const ym=(y,m)=>y*12+m;
 const tense=(y,m)=>Math.sign(ym(y,m)-ym(...cp()));
 function sums(b,y,m){const o={};for(const e of ents(b,y,m))o[e.line]=(o[e.line]||0)+(+e.amt||0);return o}
-function closing(b,y){let t=0,any=false;for(let m=0;m<12;m++)for(const e of ents(b,y,m)){any=true;t+=line(b,e.line).sec==='income'?+e.amt:-e.amt}return any?r2(t):null}
+/* Balances run on from month to month. The "last year balance" line in January is the opening balance, never part of the month's own result. */
+const isOpen=(b,l,m)=>m===0&&!!line(b,l).opening;
+const hasYear=(b,y)=>MN.some((_,m)=>ents(b,y,m).length);
+function flow(b,o,m){const t={in:0,out:0};for(const l in o)if(!isOpen(b,l,m))t[line(b,l).sec==='income'?'in':'out']+=o[l];t.net=r2(t.in-t.out);return t}
+const flowEnd=(b,y,m)=>flow(b,tense(y,m)<0?sums(b,y,m):best(b,y,m),m);
+/* January opens with the recorded balance, or else with how December closed, or else with the plan. */
+function openBal(b,y,m){if(m)return closeBal(b,y,m-1);const L=lines(b).filter(([l])=>isOpen(b,l,0)).map(([l])=>l),s=sums(b,y,0),got=L.filter(l=>l in s);if(got.length)return r2(got.reduce((t,l)=>t+s[l],0));
+ return hasYear(b,y-1)||(tense(y-1,11)>=0&&hasPlan(b,y-1))?closeBal(b,y-1,11):r2(L.reduce((t,l)=>t+plan(b,y,l,0),0))}
+function closeBal(b,y,m){let t=openBal(b,y,0);for(let i=0;i<=m;i++)t+=flowEnd(b,y,i).net;return r2(t)}
+const closing=(b,y)=>hasYear(b,y)?closeBal(b,y,11):null;
 /* The opening balance follows last year's real result once that year is over, as the spreadsheet link did. */
 function plan(b,y,l,m){if(m===0&&line(b,l).opening&&y-1<cp()[0]){const c=closing(b,y-1);if(c!==null)return c}return +(D.plans[`${b}-${y}`]?.cells?.[l]?.[m])||0}
 const hasPlan=(b,y)=>Object.values(D.plans[`${b}-${y}`]?.cells||{}).some(a=>a&&a.some(Boolean));
 function best(b,y,m){const s=sums(b,y,m),t=tense(y,m),o={};const empty=!Object.keys(s).length;
- for(const[l]of lines(b)){o[l]=t<0&&!empty?(s[l]||0):(l in s?(kind(line(b,l))==='day'?Math.max(s[l],plan(b,y,l,m)):s[l]):plan(b,y,l,m))}return o}
+ for(const[l]of lines(b)){o[l]=t<0&&!empty?(s[l]??(isOpen(b,l,m)?plan(b,y,l,m):0)):(l in s?(kind(line(b,l))==='day'?Math.max(s[l],plan(b,y,l,m)):s[l]):plan(b,y,l,m))}return o}
 function tot(b,o,skip){const t={in:0,out:0};for(const[s]of SEC)t[s]=0;for(const l in o){const L=line(b,l);if(skip&&L.transfer)continue;t[L.sec]+=o[l];t[L.sec==='income'?'in':'out']+=o[l]}t.net=t.in-t.out;t.essentials=t.needs+t.wants;return t}
 const planned=(b,y,m)=>{const o={};for(const[l]of lines(b)){const p=plan(b,y,l,m);if(p)o[l]=p}return o};
 const add=(a,b,f=1)=>{for(const k in b)a[k]=(a[k]||0)+b[k]*f;return a};

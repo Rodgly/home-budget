@@ -28,6 +28,7 @@ h1{font-size:20px;font-weight:800}
 .bad{color:var(--bad)}
 .row{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;text-align:start;border-top:1px solid var(--line)}.ch+.row,.gh+.row,.first{border-top:0}
 .row .t{flex:1;overflow-wrap:anywhere;font-weight:600;padding-block:8px}.row .t small{display:block;font-weight:400}.row .a{font-weight:700;white-space:nowrap;text-align:end}.row .a small{display:block;font-weight:400}
+.sum{border-top:2px solid var(--ink)}.sum .a{font-size:22px;font-weight:800}
 .dot{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--c,var(--save)) 17%,var(--card));color:light-dark(color-mix(in srgb,var(--c,var(--save)) 72%,#000),color-mix(in srgb,var(--c,var(--save)) 65%,#fff))}
 .k-day{--c:var(--day)}.k-bill{--c:var(--bill)}.k-save,.k-in{--c:var(--save)}
 .tick{width:44px;height:44px;display:grid;place-items:center;flex:none;margin-inline:-8px -4px}.tick i{width:28px;height:28px;border:2px solid var(--mute);border-radius:50%;display:grid;place-items:center;color:transparent}.tick:hover i{border-color:var(--accent);color:var(--accent)}.tick.on i{background:var(--accent);border-color:var(--accent);color:var(--card)}.tick svg{width:17px;height:17px;stroke-width:3}
