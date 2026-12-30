@@ -1,0 +1,7 @@
+# Your money stays out of the repo. It lives in OneDrive.
+data/*
+!data/README.md
+Home budget.xlsx
+Home budget entries.csv
+node_modules/
+.DS_Store

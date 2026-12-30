@@ -1,0 +1,1018 @@
+{
+"app": "home-budget",
+"v": 1,
+"device": "demo",
+"name": "Made-up example",
+"changes": {
+"books/home/name": [
+1,
+"Home"
+],
+"books/home/currency": [
+1,
+"EUR"
+],
+"books/home/order": [
+1,
+1
+],
+"books/home/lines/pay/name": [
+1,
+"Main income"
+],
+"books/home/lines/pay/sec": [
+1,
+"income"
+],
+"books/home/lines/pay/group": [
+1,
+"Money in"
+],
+"books/home/lines/pay/order": [
+1,
+10
+],
+"books/home/lines/food/name": [
+1,
+"Groceries"
+],
+"books/home/lines/food/sec": [
+1,
+"needs"
+],
+"books/home/lines/food/group": [
+1,
+"Home"
+],
+"books/home/lines/food/order": [
+1,
+20
+],
+"books/home/lines/rent/name": [
+1,
+"Rent"
+],
+"books/home/lines/rent/sec": [
+1,
+"needs"
+],
+"books/home/lines/rent/group": [
+1,
+"Home"
+],
+"books/home/lines/rent/order": [
+1,
+30
+],
+"books/home/lines/fun/name": [
+1,
+"Nights out"
+],
+"books/home/lines/fun/sec": [
+1,
+"fun"
+],
+"books/home/lines/fun/group": [
+1,
+"Fun"
+],
+"books/home/lines/fun/order": [
+1,
+40
+],
+"books/home/lines/fund/name": [
+1,
+"Index fund"
+],
+"books/home/lines/fund/sec": [
+1,
+"long"
+],
+"books/home/lines/fund/group": [
+1,
+"Investing"
+],
+"books/home/lines/fund/order": [
+1,
+50
+],
+"books/home/lines/ef/name": [
+1,
+"Emergency fund"
+],
+"books/home/lines/ef/sec": [
+1,
+"short"
+],
+"books/home/lines/ef/group": [
+1,
+"Goals"
+],
+"books/home/lines/ef/order": [
+1,
+60
+],
+"books/abroad/name": [
+1,
+"Abroad"
+],
+"books/abroad/currency": [
+1,
+"GBP"
+],
+"books/abroad/order": [
+1,
+2
+],
+"books/abroad/lines/pay/name": [
+1,
+"Main income"
+],
+"books/abroad/lines/pay/sec": [
+1,
+"income"
+],
+"books/abroad/lines/pay/group": [
+1,
+"Money in"
+],
+"books/abroad/lines/pay/order": [
+1,
+10
+],
+"books/abroad/lines/food/name": [
+1,
+"Groceries"
+],
+"books/abroad/lines/food/sec": [
+1,
+"needs"
+],
+"books/abroad/lines/food/group": [
+1,
+"Home"
+],
+"books/abroad/lines/food/order": [
+1,
+20
+],
+"books/abroad/lines/rent/name": [
+1,
+"Rent"
+],
+"books/abroad/lines/rent/sec": [
+1,
+"needs"
+],
+"books/abroad/lines/rent/group": [
+1,
+"Home"
+],
+"books/abroad/lines/rent/order": [
+1,
+30
+],
+"books/abroad/lines/fun/name": [
+1,
+"Nights out"
+],
+"books/abroad/lines/fun/sec": [
+1,
+"fun"
+],
+"books/abroad/lines/fun/group": [
+1,
+"Fun"
+],
+"books/abroad/lines/fun/order": [
+1,
+40
+],
+"books/abroad/lines/fund/name": [
+1,
+"Index fund"
+],
+"books/abroad/lines/fund/sec": [
+1,
+"long"
+],
+"books/abroad/lines/fund/group": [
+1,
+"Investing"
+],
+"books/abroad/lines/fund/order": [
+1,
+50
+],
+"books/abroad/lines/ef/name": [
+1,
+"Emergency fund"
+],
+"books/abroad/lines/ef/sec": [
+1,
+"short"
+],
+"books/abroad/lines/ef/group": [
+1,
+"Goals"
+],
+"books/abroad/lines/ef/order": [
+1,
+60
+],
+"plans/home-2026/book": [
+1,
+"home"
+],
+"plans/home-2026/year": [
+1,
+2026
+],
+"plans/home-2026/cells/pay": [
+1,
+[
+3000,
+3000,
+3000,
+3000,
+3000,
+3000,
+3000,
+3000,
+3000,
+3000,
+3000,
+3000
+]
+],
+"plans/home-2026/cells/food": [
+1,
+[
+400,
+400,
+400,
+400,
+400,
+400,
+400,
+400,
+400,
+400,
+400,
+400
+]
+],
+"plans/home-2026/cells/rent": [
+1,
+[
+900,
+900,
+900,
+900,
+900,
+900,
+900,
+900,
+900,
+900,
+900,
+900
+]
+],
+"plans/home-2026/cells/fun": [
+1,
+[
+150,
+150,
+150,
+150,
+150,
+150,
+150,
+150,
+150,
+150,
+150,
+150
+]
+],
+"plans/home-2026/cells/fund": [
+1,
+[
+300,
+300,
+300,
+300,
+300,
+300,
+300,
+300,
+300,
+300,
+300,
+300
+]
+],
+"plans/home-2026/cells/ef": [
+1,
+[
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+]
+],
+"plans/home-2027/book": [
+1,
+"home"
+],
+"plans/home-2027/year": [
+1,
+2027
+],
+"plans/home-2027/cells/pay": [
+1,
+[
+3000,
+3000,
+3000,
+3000,
+3000,
+3000,
+3000,
+3000,
+3000,
+3000,
+3000,
+3000
+]
+],
+"plans/home-2027/cells/food": [
+1,
+[
+400,
+400,
+400,
+400,
+400,
+400,
+400,
+400,
+400,
+400,
+400,
+400
+]
+],
+"plans/home-2027/cells/rent": [
+1,
+[
+900,
+900,
+900,
+900,
+900,
+900,
+900,
+900,
+900,
+900,
+900,
+900
+]
+],
+"plans/home-2027/cells/fun": [
+1,
+[
+150,
+150,
+150,
+150,
+150,
+150,
+150,
+150,
+150,
+150,
+150,
+150
+]
+],
+"plans/home-2027/cells/fund": [
+1,
+[
+300,
+300,
+300,
+300,
+300,
+300,
+300,
+300,
+300,
+300,
+300,
+300
+]
+],
+"plans/home-2027/cells/ef": [
+1,
+[
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+]
+],
+"plans/home-2028/book": [
+1,
+"home"
+],
+"plans/home-2028/year": [
+1,
+2028
+],
+"plans/home-2028/cells/pay": [
+1,
+[
+3000,
+3000,
+3000,
+3000,
+3000,
+3000,
+3000,
+3000,
+3000,
+3000,
+3000,
+3000
+]
+],
+"plans/home-2028/cells/food": [
+1,
+[
+400,
+400,
+400,
+400,
+400,
+400,
+400,
+400,
+400,
+400,
+400,
+400
+]
+],
+"plans/home-2028/cells/rent": [
+1,
+[
+900,
+900,
+900,
+900,
+900,
+900,
+900,
+900,
+900,
+900,
+900,
+900
+]
+],
+"plans/home-2028/cells/fun": [
+1,
+[
+150,
+150,
+150,
+150,
+150,
+150,
+150,
+150,
+150,
+150,
+150,
+150
+]
+],
+"plans/home-2028/cells/fund": [
+1,
+[
+300,
+300,
+300,
+300,
+300,
+300,
+300,
+300,
+300,
+300,
+300,
+300
+]
+],
+"plans/home-2028/cells/ef": [
+1,
+[
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+]
+],
+"plans/home-2029/book": [
+1,
+"home"
+],
+"plans/home-2029/year": [
+1,
+2029
+],
+"plans/home-2029/cells/pay": [
+1,
+[
+3000,
+3000,
+3000,
+3000,
+3000,
+3000,
+3000,
+3000,
+3000,
+3000,
+3000,
+3000
+]
+],
+"plans/home-2029/cells/food": [
+1,
+[
+400,
+400,
+400,
+400,
+400,
+400,
+400,
+400,
+400,
+400,
+400,
+400
+]
+],
+"plans/home-2029/cells/rent": [
+1,
+[
+900,
+900,
+900,
+900,
+900,
+900,
+900,
+900,
+900,
+900,
+900,
+900
+]
+],
+"plans/home-2029/cells/fun": [
+1,
+[
+150,
+150,
+150,
+150,
+150,
+150,
+150,
+150,
+150,
+150,
+150,
+150
+]
+],
+"plans/home-2029/cells/fund": [
+1,
+[
+300,
+300,
+300,
+300,
+300,
+300,
+300,
+300,
+300,
+300,
+300,
+300
+]
+],
+"plans/home-2029/cells/ef": [
+1,
+[
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+]
+],
+"plans/home-2030/book": [
+1,
+"home"
+],
+"plans/home-2030/year": [
+1,
+2030
+],
+"plans/home-2030/cells/pay": [
+1,
+[
+3000,
+3000,
+3000,
+3000,
+3000,
+3000,
+3000,
+3000,
+3000,
+3000,
+3000,
+3000
+]
+],
+"plans/home-2030/cells/food": [
+1,
+[
+400,
+400,
+400,
+400,
+400,
+400,
+400,
+400,
+400,
+400,
+400,
+400
+]
+],
+"plans/home-2030/cells/rent": [
+1,
+[
+900,
+900,
+900,
+900,
+900,
+900,
+900,
+900,
+900,
+900,
+900,
+900
+]
+],
+"plans/home-2030/cells/fun": [
+1,
+[
+150,
+150,
+150,
+150,
+150,
+150,
+150,
+150,
+150,
+150,
+150,
+150
+]
+],
+"plans/home-2030/cells/fund": [
+1,
+[
+300,
+300,
+300,
+300,
+300,
+300,
+300,
+300,
+300,
+300,
+300,
+300
+]
+],
+"plans/home-2030/cells/ef": [
+1,
+[
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+]
+],
+"months/home-2026-11/book": [
+1,
+"home"
+],
+"months/home-2026-11/year": [
+1,
+2026
+],
+"months/home-2026-11/month": [
+1,
+11
+],
+"months/home-2026-11/entries/e1": [
+1,
+{
+"line": "pay",
+"amt": 3000,
+"date": "2026-11-01",
+"note": "",
+"src": "app"
+}
+],
+"months/home-2026-11/entries/e2": [
+1,
+{
+"line": "food",
+"amt": 380,
+"date": "2026-11-09",
+"note": "",
+"src": "app"
+}
+],
+"settings/main/base": [
+1,
+"EUR"
+],
+"settings/main/rates/GBP": [
+1,
+1.2
+],
+"wealth/main/accounts/fund/name": [
+1,
+"Index fund"
+],
+"wealth/main/accounts/fund/kind": [
+1,
+"invest"
+],
+"wealth/main/accounts/fund/cur": [
+1,
+"EUR"
+],
+"wealth/main/accounts/fund/amt": [
+1,
+9000
+],
+"wealth/main/accounts/fund/date": [
+1,
+"2026-12-01"
+],
+"wealth/main/accounts/fund/order": [
+1,
+10
+],
+"wealth/main/accounts/pot/name": [
+1,
+"Savings"
+],
+"wealth/main/accounts/pot/kind": [
+1,
+"cash"
+],
+"wealth/main/accounts/pot/cur": [
+1,
+"GBP"
+],
+"wealth/main/accounts/pot/amt": [
+1,
+2000
+],
+"wealth/main/accounts/pot/date": [
+1,
+"2026-12-01"
+],
+"wealth/main/accounts/pot/order": [
+1,
+20
+],
+"wealth/main/accounts/flat/name": [
+1,
+"Flat"
+],
+"wealth/main/accounts/flat/kind": [
+1,
+"property"
+],
+"wealth/main/accounts/flat/cur": [
+1,
+"EUR"
+],
+"wealth/main/accounts/flat/amt": [
+1,
+150000
+],
+"wealth/main/accounts/flat/date": [
+1,
+"2026-12-01"
+],
+"wealth/main/accounts/flat/order": [
+1,
+30
+],
+"wealth/main/accounts/flat/loan": [
+1,
+"home"
+],
+"wealth/main/funds/w/name": [
+1,
+"World"
+],
+"wealth/main/funds/w/amt": [
+1,
+7000
+],
+"wealth/main/funds/w/aim": [
+1,
+80
+],
+"wealth/main/funds/w/order": [
+1,
+1
+],
+"wealth/main/funds/b/name": [
+1,
+"Bonds"
+],
+"wealth/main/funds/b/amt": [
+1,
+2000
+],
+"wealth/main/funds/b/aim": [
+1,
+20
+],
+"wealth/main/funds/b/order": [
+1,
+2
+],
+"wealth/main/goals/ef/name": [
+1,
+"Emergency fund"
+],
+"wealth/main/goals/ef/acct": [
+1,
+"pot"
+],
+"wealth/main/goals/ef/target": [
+1,
+5000
+],
+"wealth/main/goals/ef/by": [
+1,
+"2028-06"
+],
+"wealth/main/goals/ef/order": [
+1,
+1
+],
+"wealth/main/target": [
+1,
+200000
+],
+"wealth/main/assume/monthly": [
+1,
+300
+],
+"wealth/main/assume/rise": [
+1,
+2
+],
+"wealth/main/assume/ret": [
+1,
+5
+],
+"wealth/main/assume/infl": [
+1,
+2
+],
+"wealth/main/assume/until": [
+1,
+2046
+],
+"loans/home/name": [
+1,
+"Flat"
+],
+"loans/home/lender": [
+1,
+"Bank"
+],
+"loans/home/cur": [
+1,
+"EUR"
+],
+"loans/home/orig": [
+1,
+120000
+],
+"loans/home/start": [
+1,
+"2020-01-01"
+],
+"loans/home/years": [
+1,
+30
+],
+"loans/home/rate": [
+1,
+3
+],
+"loans/home/pay": [
+1,
+505.92
+],
+"loans/home/bal": [
+1,
+100000
+],
+"loans/home/balDate": [
+1,
+"2026-12-01"
+],
+"loans/home/fixEnd": [
+1,
+"2032-06-30"
+],
+"loans/home/extra/m": [
+1,
+0
+],
+"loans/home/extra/one": [
+1,
+0
+]
+}
+}

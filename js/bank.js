@@ -1,0 +1,17 @@
+'use strict';
+/* ---------- bank import ---------- */
+function parse(t){t=t.replace(/^\uFEFF/,'');const f=t.split(/\r?\n/).find(x=>x.trim())||'';const sep=['\t',';',','].map(s=>[s,f.split(s).length]).sort((a,b)=>b[1]-a[1])[0][0];const R=[];let r=[],c='',q=false;
+ for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=x}else if(x==='"'&&!c)q=true;else if(x===sep){r.push(c.trim());c=''}else if(x==='\n'){r.push(c.trim());R.push(r);r=[];c=''}else if(x!=='\r')c+=x}
+ r.push(c.trim());R.push(r);return R.filter(r=>r.some(Boolean))}
+function pdate(s,us){s=String(s||'').trim();let x=s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);let y,m,d;if(x)[,y,m,d]=x;else if(x=s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})/)){[,d,m,y]=x;if(us)[d,m]=[m,d]}else if(x=s.match(/^(\d{1,2})[ -]([A-Za-z]{3})[a-z]*[ -,]*(\d{2,4})/)){d=x[1];m=MN.findIndex(n=>n.slice(0,3).toLowerCase()===x[2].toLowerCase())+1;y=x[3]}else return'';y=+y<100?2000+ +y:+y;if(!(m>=1&&m<=12&&d>=1&&d<=31))return'';return`${y}-${p2(+m)}-${p2(+d)}`}
+const rkey=s=>String(s).toLowerCase().replace(/[^a-zà-ÿ ]+/g,' ').split(/\s+/).filter(w=>w.length>2).slice(0,3).join(' ');
+function readRows(){const c=imp.cols,ru=D.settings.main?.rules?.[imp.b]||{},rows=[];for(const r of imp.raw){const date=pdate(r[c.date],+c.us);let v=c.amt>=0?num(r[c.amt]):NaN;if(isNaN(v)){const o=c.out>=0?num(r[c.out]):NaN,i=c.in>=0?num(r[c.in]):NaN;v=(isNaN(i)?0:Math.abs(i))-(isNaN(o)?0:Math.abs(o))}if(!date||!v)continue;const desc=c.desc>=0?r[c.desc]||'':'';let l=ru[rkey(desc)]||'';if(l&&(!D.books[imp.b].lines[l]||D.books[imp.b].lines[l].retired))l='';const[y,m]=ymOf(date);const dup=ents(imp.b,y,m).some(e=>e.date===date&&Math.abs(Math.abs(e.amt)-Math.abs(v))<.005&&(e.note||'')===desc);const st=ents(imp.b,y,m).some(e=>e.src==='sheet');rows.push({date,amt:r2(v),desc,line:l,on:!dup&&!st,dup,st})}imp.rows=rows}
+function startImport(t,b){const R=parse(t);if(R.length<2)return toast('No rows found. Include the header row.');
+ let h=R.findIndex(r=>r.some(c=>/date|data|fecha/i.test(c))&&r.length>2);if(h<0)h=0;const H=R[h],f=re=>H.findIndex(x=>re.test(x));const D1=[f(/completed|booking|transaction date/i),f(/date|fecha/i)].find(i=>i>=0)??0;
+ const cols={date:D1,desc:[f(/^(description|name|merchant|payee|details|narrative|concept)/i),f(/desc|name|detail|narrat|reference/i)].find(i=>i>=0)??1,amt:f(/^(amount|value|importe)|amount/i),out:f(/money out|paid out|debit|withdraw/i),in:f(/money in|paid in|credit|deposit/i),us:0};
+ const raw=R.slice(h+1);const dd=raw.map(r=>String(r[cols.date]||'').match(/^(\d{1,2})[/.-](\d{1,2})[/.-]\d/)).filter(Boolean);if(dd.some(x=>+x[2]>12)&&!dd.some(x=>+x[1]>12))cols.us=1;
+ imp={b,head:H,raw,cols,rows:[]};readRows();sheet('import')}
+async function doImport(){const rs=imp.rows.slice(0,400).filter(r=>r.on&&r.line);if(!rs.length)return toast('Choose a category for at least one row');const b=imp.b,ch=[],ru={};
+ for(const r of rs){const[y,m]=ymOf(r.date),inc=line(b,r.line).sec==='income';ch.push([y,m,uid(),{line:r.line,amt:inc?r.amt:r2(-r.amt),date:r.date,note:r.desc,src:'bank'}]);const k=rkey(r.desc);if(k)ru[k]=r.line}
+ await patchEntries(b,ch);imp=null;shut();const last=ymOf(rs.map(r=>r.date).sort().pop());S.y=last[0];S.m=last[1];S.book=b;S.q='';render();toast(`${rs.length} imported`,()=>patchEntries(b,ch.map(([y,m,i])=>[y,m,i,null])));put('settings/main',{rules:{[b]:ru}},{base:'EUR',rates:{}}).catch(()=>{})}
+
