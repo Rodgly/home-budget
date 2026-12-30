@@ -7,6 +7,7 @@ Plain HTML, CSS and JavaScript. Must open from `file://` by double-click, so: cl
 - `js/sync.js`: folder copy. Each device writes only its own `data/devices/<id>.json`. Keep it that way: it is what prevents OneDrive conflicts.
 - `js/cloud.js`: OneDrive sign-in for phones, same two calls as the folder (`list`, `write`). `js/config.js` holds the client ID. Permission stays `Files.ReadWrite.AppFolder`.
 - `js/core.js` sums and formatting, `views.js` budget screens, `portfolio.js`, `mortgage.js`, `dialogs.js` sheets, `actions.js` clicks and forms, `excel.js` exports, `start.js` navigation and start-up.
+- `js/split.js`: monthly targets, the debt rule and short-term goals (the Goals view).
 - `js/payday.js`: budget months. Entries are stored by the calendar month of their date (`mk`, `ymOf`) and read by budget month (`ents`, `perOf`, `cp`), which may run from payday to payday. Do not mix the two: writes use `ymOf(date)`, screens use `ents`.
 - Escape everything from data with `esc()`.
 - To change someone's data: `node tools/data.mjs get|set`. Never edit another device's file.
