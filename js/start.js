@@ -23,7 +23,7 @@ function startData(){return new Promise(ok=>{if(location.protocol!=='file:')retu
   await startData();if(window.HB_START){const ch={};for(const p in HB_START.changes)if(newer(HB_START.changes[p],all[p]))ch[p]=HB_START.changes[p];if(Object.keys(ch).length){await keepAll(ch);merge(all,ch)}}
   navigator.storage?.persist?.().catch(()=>{});
  }catch(e){$('main').innerHTML='<p class="tip">This browser is not letting the app save on this device. Close private windows, or open it in Chrome or Edge.</p>';console.error(e);return}
- const said=await signedBack();D=build(all);ready=true;route();if(said)toast(said);await syncFolder();if(!dir&&cloudOn()&&sy.state==='ask'&&renewQuietly())return;copies()})();
+ const said=await signedBack();D=build(all);[S.y,S.m]=cp();ready=true;route();if(said)toast(said);await syncFolder();if(!dir&&cloudOn()&&sy.state==='ask'&&renewQuietly())return;copies()})();
 addEventListener('focus',()=>ready&&syncFolder());addEventListener('online',()=>ready&&syncFolder());
 document.addEventListener('visibilitychange',()=>{if(ready)syncFolder().then(()=>document.hidden&&copies())});
 setInterval(()=>{if(ready&&!document.hidden)syncFolder()},60000);

@@ -23,19 +23,21 @@ const X=(()=>{const enc=new TextEncoder(),CT=Array.from({length:256},(_,n)=>{for
    ...sheets.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,sheet(s)])])}
  return{book,col}})();
 /* One tab per budget and year, laid out like the old HomeBudget sheet: categories down, months across. */
-function gridSheet(b,y,fn,label){const B=D.books[b],mo=MN.map((_,m)=>fn(b,y,m)),rows=[[{v:`${B.name} ${y} ${label}`,s:5}],[{v:B.currency,s:3},'',...MN.map(m=>({v:m.slice(0,3),s:3})),{v:'Year',s:3}]],secRow={};
+function gridSheet(b,y,fn,label){const B=D.books[b],mo=MN.map((_,m)=>fn(b,y,m)),rows=[[{v:`${B.name} ${y} ${label}`,s:5}],[{v:B.currency,s:3},'',...MN.map(m=>({v:m.slice(0,3),s:3})),{v:'Year',s:3}]],secRow={},pay=paySet();if(pay)rows.push(['Dates','',...MN.map((_,m)=>span1(y,m).replace(' to ',' - '))]);
  const sum=(r,vals,s)=>({v:vals.reduce((a,x)=>a+x,0),f:`SUM(C${r}:N${r})`,s});
  for(const[s,n]of SEC){const L=lines(b).filter(([l,x])=>x.sec===s&&(!x.retired||mo.some(o=>o[l])));if(!L.length)continue;const top=rows.length+1,a=top+1,z=top+L.length,t=mo.map(o=>L.reduce((q,[l])=>q+(o[l]||0),0));secRow[s]=top;
   rows.push([{v:n,s:3},'',...t.map((v,m)=>({v,f:`SUM(${X.col(m+2)}${a}:${X.col(m+2)}${z})`,s:4})),sum(top,t,4)]);
   for(const[l,x]of L){const r=rows.length+1,v=mo.map(o=>o[l]||0);rows.push([x.group,x.name,...v.map(q=>q?{v:q,s:2}:''),sum(r,v,2)])}rows.push([])}
  const net=mo.map(o=>tot(b,o).net),r=rows.length+1,out=SEC.slice(1).filter(([s])=>secRow[s]),F=c=>`${secRow.income?c+secRow.income:0}${out.map(([s])=>'-'+c+secRow[s]).join('')}`;let run=0;
  rows.push([{v:'Net balance',s:3},'',...net.map((v,m)=>({v,f:F(X.col(m+2)),s:4})),sum(r,net,4)],[{v:'Running balance',s:3},'',...net.map((v,m)=>({v:run+=v,f:`SUM($C${r}:${X.col(m+2)}${r})`,s:4}))]);
- return{name:`${B.name} ${y} ${label}`,rows,w:[27,34,...Array(12).fill(11),13],fx:2,fy:2}}
-function workbook(){const sh=[],ys=[...new Set([...Object.values(D.months),...Object.values(D.plans)].map(x=>x.year))].sort((a,b)=>b-a);
+ return{name:`${B.name} ${y} ${label}`,rows,w:[27,34,...Array(12).fill(pay?16:11),13],fx:2,fy:pay?3:2}}
+/* Every budget month that has entries, newest first. */
+const entMonths=()=>Object.keys(D.books).flatMap(b=>allEnts(b).map(M=>[b,M])).sort(([,a],[,b])=>ym(b.y,b.m)-ym(a.y,a.m));
+function workbook(){const sh=[],ys=[...new Set([...books().flatMap(([b])=>allEnts(b).map(x=>x.y)),...Object.values(D.plans).map(x=>x.year)])].sort((a,b)=>b-a);
  for(const y of ys)for(const[b]of books()){if(MN.some((_,m)=>ents(b,y,m).length))sh.push(gridSheet(b,y,sums,'actual'));if(hasPlan(b,y))sh.push(gridSheet(b,y,planned,'plan'))}
- const R=[['Budget','Date','Section','Group','Category','Amount','Currency','Note'].map(v=>({v,s:1}))];for(const M of Object.values(D.months).sort((a,b)=>b.year-a.year||b.month-a.month))for(const e of ents(M.book,M.year,M.month-1).sort((a,b)=>b.date.localeCompare(a.date))){const L=line(M.book,e.line);R.push([D.books[M.book]?.name,e.date,SN[L.sec],L.group,L.name,{v:+e.amt,s:2},cur(M.book),e.note])}
+ const R=[['Budget','Date','Section','Group','Category','Amount','Currency','Note',...(paySet()?['Budget month']:[])].map(v=>({v,s:1}))];for(const[b,M]of entMonths())for(const e of[...M.E].sort((a,b)=>b.date.localeCompare(a.date))){const L=line(b,e.line);R.push([D.books[b]?.name,e.date,SN[L.sec],L.group,L.name,{v:+e.amt,s:2},cur(b),e.note,...(paySet()?[`${MN[M.m]} ${M.y}`]:[])])}
  sh.push(...wealthSheets());
- sh.push({name:'All entries',rows:R,w:[12,12,22,26,30,12,10,50],fy:1});return X.book(sh)}
+ sh.push({name:'All entries',rows:R,w:[12,12,22,26,30,12,10,50,16],fy:1});return X.book(sh)}
 
 
 function wealthSheets(){const o=[],h=a=>a.map(v=>({v,s:1})),A=byOrder(W().accounts),c=base();
@@ -43,6 +45,6 @@ function wealthSheets(){const o=[],h=a=>a.map(v=>({v,s:1})),A=byOrder(W().accoun
   const F=byOrder(W().funds);if(F.length){R.push([],h(['Fund','','Value',c,'Aim, %']));for(const[,f]of F)R.push([f.name,'',{v:+f.amt,s:2},c,{v:+f.aim,s:2}])}o.push({name:'Portfolio',rows:R,w:[28,14,14,10,14,12,34],fy:1})}
  for(const[,L]of loans()){const r=schedule(L,L.extra),R=[h(['Date','Payment','Extra','Interest','Paid off','Left to pay'])];for(const q of r.rows)R.push([`${q.y}-${p2(q.m+1)}`,{v:q.due,s:2},{v:q.extra,s:2},{v:q.int,s:2},{v:q.off,s:2},{v:q.bal,s:2}]);o.push({name:'Mortgage '+L.name,rows:R,w:[12,12,12,12,12,14],fy:1})}
  return o}
-function csv(){const q=v=>{v=String(v??'');if(/^[=+@\t\r]|^-(?!\d)/.test(v))v="'"+v;return/[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},R=[['Budget','Date','Section','Group','Category','Amount','Currency','Note']];
- for(const M of Object.values(D.months).sort((a,b)=>b.year-a.year||b.month-a.month))for(const e of ents(M.book,M.year,M.month-1).sort((a,b)=>b.date.localeCompare(a.date))){const L=line(M.book,e.line);R.push([D.books[M.book]?.name,e.date,SN[L.sec],L.group,L.name,e.amt,cur(M.book),e.note])}
+function csv(){const q=v=>{v=String(v??'');if(/^[=+@\t\r]|^-(?!\d)/.test(v))v="'"+v;return/[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},R=[['Budget','Date','Section','Group','Category','Amount','Currency','Note',...(paySet()?['Budget month']:[])]];
+ for(const[b,M]of entMonths())for(const e of[...M.E].sort((a,b)=>b.date.localeCompare(a.date))){const L=line(b,e.line);R.push([D.books[b]?.name,e.date,SN[L.sec],L.group,L.name,e.amt,cur(b),e.note,...(paySet()?[`${MN[M.m]} ${M.y}`]:[])])}
  return R.map(r=>r.map(q).join(',')).join('\r\n')}
