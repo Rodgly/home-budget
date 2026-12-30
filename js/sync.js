@@ -29,7 +29,7 @@ function syncFolder(){return syncing||=(async()=>{await null;/* so `syncing` is 
  const dr=dir?folderDrive:cloudDrive,me=dev.id+'.json',news={};let bad=0,own=false;
  for(const f of await dr.list()){if(!f.name.endsWith('.json'))continue;if(f.name===me)own=true;if(sy.seen[f.name]===f.stamp)continue;try{merge(news,unpack(await f.text()));sy.seen[f.name]=f.stamp}catch{bad++}}
  const fresh={};for(const q in news)if(newer(news[q],all[q]))fresh[q]=news[q];
- if(Object.keys(fresh).length){await keepAll(fresh);merge(all,fresh);chan?.postMessage({all:fresh});dlg?(D=build(all)):refresh()}
+ if(Object.keys(fresh).length){await keepAll(fresh);merge(all,fresh);chan?.postMessage({all:fresh});dlg?reload():refresh()}
  const t=top_(mine);if(t>sy.wrote||(!own&&t)){await dr.write(me,pack(mine));sy.wrote=t}
  sy.at=Date.now();await keepSy();setSy('ok',bad?`${bad} file${bad>1?'s':''} in data/devices could not be read. If you are offline, they may still be in the cloud.`:'');
  }catch(e){if(e instanceof NeedSignIn)return setSy('ask');if(!dir&&(e instanceof TypeError||!navigator.onLine))return setSy('off');

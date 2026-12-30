@@ -25,16 +25,17 @@ const book=()=>D.books[S.book];
 const lines=b=>Object.entries(D.books[b]?.lines||{}).filter(([,l])=>l).sort((a,b)=>(a[1].order||0)-(b[1].order||0));
 const line=(b,l)=>D.books[b]?.lines?.[l]||{name:'Unknown line',sec:'needs',group:'Other'};
 const mk=(b,y,m)=>`${b}-${y}-${p2(m+1)}`;
-const ents=(b,y,m)=>Object.entries(D.months[mk(b,y,m)]?.entries||{}).filter(([,e])=>e).map(([id,e])=>({id,...e}));
+/* mk names where entries are stored, by the calendar month of their date. ents reads them by budget month (payday.js). */
+const ents=(b,y,m)=>byMonth(b)[ym(y,m)]||[];
 const cur=b=>D.books[b]?.currency||base();
 const base=()=>D.settings.main?.base||'EUR';
 const rate=c=>c===base()?1:(+D.settings.main?.rates?.[c]||1);
 const ym=(y,m)=>y*12+m;
-const tense=(y,m)=>Math.sign(ym(y,m)-ym(now().y,now().m));
+const tense=(y,m)=>Math.sign(ym(y,m)-ym(...cp()));
 function sums(b,y,m){const o={};for(const e of ents(b,y,m))o[e.line]=(o[e.line]||0)+(+e.amt||0);return o}
 function closing(b,y){let t=0,any=false;for(let m=0;m<12;m++)for(const e of ents(b,y,m)){any=true;t+=line(b,e.line).sec==='income'?+e.amt:-e.amt}return any?r2(t):null}
 /* The opening balance follows last year's real result once that year is over, as the spreadsheet link did. */
-function plan(b,y,l,m){if(m===0&&line(b,l).opening&&y-1<now().y){const c=closing(b,y-1);if(c!==null)return c}return +(D.plans[`${b}-${y}`]?.cells?.[l]?.[m])||0}
+function plan(b,y,l,m){if(m===0&&line(b,l).opening&&y-1<cp()[0]){const c=closing(b,y-1);if(c!==null)return c}return +(D.plans[`${b}-${y}`]?.cells?.[l]?.[m])||0}
 const hasPlan=(b,y)=>Object.values(D.plans[`${b}-${y}`]?.cells||{}).some(a=>a&&a.some(Boolean));
 function best(b,y,m){const s=sums(b,y,m),t=tense(y,m),o={};const empty=!Object.keys(s).length;
  for(const[l]of lines(b)){o[l]=t<0&&!empty?(s[l]||0):(l in s?(kind(line(b,l))==='day'?Math.max(s[l],plan(b,y,l,m)):s[l]):plan(b,y,l,m))}return o}
@@ -64,5 +65,5 @@ const bn=()=>S.book==='*'?'':book().name;
 const thisM=()=>tense(S.y,S.m)===0;
 const dayw=(a,p)=>a>p+.5?`<span class="bad">${money(a-p)} over</span>`:`${money(p-a)} left`;
 const pbar=(a,p,c='')=>`<div class="bar ${c}${a>p+.5?' over':''}"><i style="width:${p>0?Math.max(0,Math.min(100,a/p*100)):a>0?100:0}%"></i></div>`;
-const stepper=(t,k)=>`<div class="step"><button class="ic" data-a="${k}" data-d="-1" aria-label="Previous">${ico('back')}</button><h2>${t}</h2><button class="ic" data-a="${k}" data-d="1" aria-label="Next">${ico('next')}</button></div>`;
+const stepper=(t,k,sub='')=>`<div class="step"><button class="ic" data-a="${k}" data-d="-1" aria-label="Previous">${ico('back')}</button><h2>${t}</h2><button class="ic" data-a="${k}" data-d="1" aria-label="Next">${ico('next')}</button></div>${sub}`;
 

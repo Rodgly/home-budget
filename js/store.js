@@ -34,7 +34,9 @@ function keepAll(chAll,chMine){return new Promise((ok,no)=>{const t=idb.transact
 
 const chan='BroadcastChannel'in window?new BroadcastChannel('home-budget'):null;
 if(chan)chan.onmessage=e=>{if(ready&&merge(all,e.data?.all||{}))refresh();if(e.data?.mine)merge(mine,e.data.mine)};
-function refresh(){D=build(all);render();if(dlg?.k==='line')$('dlg').innerHTML=DLG.line(dlg.a)}
+/* If the current month was showing it still is, even when the change moved the payday. */
+function reload(){const at=thisM();D=build(all);if(at)[S.y,S.m]=cp()}
+function refresh(){reload();render();if(dlg?.k==='line')$('dlg').innerHTML=DLG.line(dlg.a)}
 
 /* Saves changes on this device first. The folder copy follows a moment later. */
 async function commit(vals){const t=last=Math.max(Date.now(),last+1),ch={};for(const p in vals)ch[p]=[t,vals[p]];

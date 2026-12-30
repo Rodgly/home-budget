@@ -2,7 +2,7 @@
 /* ---------- actions ---------- */
 const slug=s=>(s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,24)||'item')+'-'+Math.random().toString(36).slice(2,6);
 const DONE={in:'received',bill:'paid',save:'moved'};
-async function tick(ls,b=S.book,y=S.y,m=S.m){if(!ls.length)return;const d=tense(y,m)===0?today():`${y}-${p2(m+1)}-01`,ch=ls.map(l=>[y,m,uid(),{line:l,amt:plan(b,y,l,m),date:d,note:'',src:'plan'}]);await patchEntries(b,ch);const k=DONE[kind(line(b,ls[0]))]||'added';toast(ls.length===1?`${nm(line(b,ls[0]))} ${k}`:`${ls.length} ${k}`,()=>patchEntries(b,ch.map(c=>[y,m,c[2],null])))}
+async function tick(ls,b=S.book,y=S.y,m=S.m){if(!ls.length)return;const d=tense(y,m)===0?today():dayIn(y,m),[Y,M]=ymOf(d),ch=ls.map(l=>[Y,M,uid(),{line:l,amt:plan(b,y,l,m),date:d,note:'',src:'plan'}]);await patchEntries(b,ch);const k=DONE[kind(line(b,ls[0]))]||'added';toast(ls.length===1?`${nm(line(b,ls[0]))} ${k}`:`${ls.length} ${k}`,()=>patchEntries(b,ch.map(c=>[Y,M,c[2],null])))}
 const setv=(i,v)=>{$(i).value=v;sync()};
 const ACT={
  pick(t){S.book=t.dataset.b;S.bar=null;keep();render()},
@@ -23,7 +23,7 @@ const ACT={
  kind(t){$('f-kind').value=t.dataset.v;$('f-sec').value='';document.querySelectorAll('#kinds button').forEach(x=>{const on=x===t;x.setAttribute('aria-pressed',on);x.style.borderColor=on?'var(--accent)':'transparent'})},
  async del(){const{b,id,y,m}=dlg.a,e=D.months[mk(b,y,m)].entries[id];await patchEntries(b,[[y,m,id,null]]);shut();toast('Deleted',()=>patchEntries(b,[[y,m,id,{...e}]]))},
  tick(t){return tick([t.dataset.l])},
- async untick(t){const b=S.book,{y,m}=S,l=t.dataset.l,E=ents(b,y,m).filter(e=>e.line===l);if(E.length!==1||E[0].src!=='plan')return sheet('line',{b,l,y,m});const{id,...e}=E[0];await patchEntries(b,[[y,m,id,null]]);toast(`${nm(line(b,l))} unticked`,()=>patchEntries(b,[[y,m,id,e]]))},
+ async untick(t){const b=S.book,{y,m}=S,l=t.dataset.l,E=ents(b,y,m).filter(e=>e.line===l);if(E.length!==1||E[0].src!=='plan')return sheet('line',{b,l,y,m});const{id,...e}=E[0],[Y,M]=ymOf(e.date);await patchEntries(b,[[Y,M,id,null]]);toast(`${nm(line(b,l))} unticked`,()=>patchEntries(b,[[Y,M,id,e]]))},
  tickall(t){return tick(monthInfo(S.book,S.y,S.m).I[t.dataset.k].filter(r=>!r.has).map(r=>r.l))},
  targets(){sheet('targets',{b:S.book})},
  async copyplan(){const b=S.book,y=S.y,P=D.plans[`${b}-${y-1}`],cells={};for(const l in P.cells){if(!P.cells[l]||line(b,l).opening||line(b,l).retired)continue;cells[l]=[...P.cells[l]]}await put(`plans/${b}-${y}`,{cells},{book:b,year:y});toast(`${y} plan ready`)},
@@ -39,7 +39,7 @@ const FORM={
  async entry(){const a=dlg.a,b=a.id?a.b:$('f-book').value,amt=calc($('f-amt').value),l=$('f-line').value,date=$('f-date').value,note=$('f-note').value.trim();
   if(!amt){toast('Enter an amount first');$('f-amt').focus();return}if(!l||!D.books[b].lines[l])return toast('Choose a category');if(!/^\d{4}-\d\d/.test(date))return toast('Choose a date');const[y,m]=ymOf(date);
   if(a.id){const old=D.months[mk(b,a.y,a.m)].entries[a.id],e={...old,line:l,amt,date,note,...(old.src==='plan'&&amt!==old.amt?{src:'app'}:{})};await patchEntries(b,[[y,m,a.id,e]]);if(y!==a.y||m!==a.m)await patchEntries(b,[[a.y,a.m,a.id,null]]);shut();toast('Saved',async()=>{await patchEntries(b,[[a.y,a.m,a.id,{...old}]]);if(y!==a.y||m!==a.m)await patchEntries(b,[[y,m,a.id,null]])});return}
-  const id=uid();await patchEntries(b,[[y,m,id,{line:l,amt,date,note,src:'app'}]]);shut();toast(`${m2(amt,cur(b))} saved to ${nm(line(b,l))}${ym(y,m)===ym(S.y,S.m)?'':', '+MN[m]}`,()=>patchEntries(b,[[y,m,id,null]]))},
+  const id=uid();await patchEntries(b,[[y,m,id,{line:l,amt,date,note,src:'app'}]]);shut();toast(`${m2(amt,cur(b))} saved to ${nm(line(b,l))}${ym(...perOf(date))===ym(S.y,S.m)?'':', '+MN[perOf(date)[1]]}`,()=>patchEntries(b,[[y,m,id,null]]))},
  async pline(){const{b,l,y}=dlg.a,one=$('f-mode').value==='one',x=one?($('f-amt').value.trim()?calc($('f-amt').value):0):0,v=MN.map((_,i)=>{if(one)return x;const s=$('f-m'+i).value.trim();return s?calc(s):0});if(v.some(isNaN))return toast('One amount is not a number');const P=D.plans[`${b}-${y}`],old=[...(P?.cells?.[l]||Array(12).fill(0))],on=P?.notes?.[l]||'';await put(`plans/${b}-${y}`,{cells:{[l]:v},notes:{[l]:$('f-note').value.trim()}},{book:b,year:y});shut();toast('Plan saved',()=>put(`plans/${b}-${y}`,{cells:{[l]:old},notes:{[l]:on}}))},
  async targets(){const t={};let s=0;for(const[k]of BUCK){t[k]=num($('f-'+k).value)||0;s+=t[k]}if(s&&Math.abs(s-100)>.01)return toast(`This adds up to ${r2(s)}%. Make it 100%.`);await put('books/'+dlg.a.b,{targets:t});shut();toast('Saved')},
  async eline(){const{b,l}=dlg.a,o=l&&line(b,l),k=$('f-kind').value,name=$('f-name').value.trim();if(!name)return toast('Give it a name');
