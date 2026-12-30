@@ -22,6 +22,6 @@ An iPhone cannot run the app from a OneDrive folder, so it needs a web address a
 2. In the [Microsoft Entra admin center](https://entra.microsoft.com), under *App registrations*, choose *New registration*. Name it `Home budget`, account type *Personal Microsoft accounts*.
 3. Under *Authentication*, add the platform *Single-page application* with the exact web address, ending in `/`.
 4. Put the *Application (client) ID* in `js/config.js` (it is not a secret), run `node tools/release.mjs` and publish.
-5. Open the address on the phone and sign in. This creates `OneDrive/Apps/Home budget`, the only folder the sign-in may touch. Move the contents of the Mac's Home budget folder there and choose it again in the app.
+5. Open the address on the first device and sign in. This creates `OneDrive/Apps/Home budget`, the only folder the sign-in may touch. Press *Use a backup* and pick a backup or `data/devices/start.json`. Then sign in on the other devices, and the budget loads by itself.
 
 Microsoft ends this kind of sign-in after 24 hours. The app renews it by itself when it opens, and asks only if that fails.
