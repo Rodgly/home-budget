@@ -3,7 +3,7 @@ const SEC=[['income','Money in'],['needs','Needs'],['wants','Wants'],['debt','De
 const SN=Object.fromEntries(SEC);
 const BUCK=[['essentials','Essentials',['needs','wants']],['debt','Debt',['debt']],['fun','Guilt-free fun',['fun']],['short','Short-term goals',['short']],['long','Long-term investment',['long']]];
 const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const VIEWS=['home','activity','plan','trends','portfolio','mortgage','setup'];
+const VIEWS=['home','activity','plan','trends','goals','portfolio','mortgage','setup'];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const now=()=>{const d=new Date();return{y:d.getFullYear(),m:d.getMonth(),d:d.getDate()}};
